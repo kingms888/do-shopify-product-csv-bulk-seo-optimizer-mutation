@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify Product CSV Bulk SEO Optimizer (mutation) – Etsy Seller Tool</title>
+  <meta name="description" content="Optimize your Shopify product CSV for SEO: bulk edit meta titles, descriptions, alt text, and more. Perfect for Etsy sellers migrating to Shopify.">
+  <meta name="keywords" content="etsy listing photo size checker, etsy seo analyzer, csv to shopify converter, etsy sellers, developer tools, csv/json tools, shopify product csv bulk seo optimizer (mutation)">
+  <meta name="author" content="Bulk SEO Tools">
+  <meta property="og:title" content="Shopify Product CSV Bulk SEO Optimizer (mutation)">
+  <meta property="og:description" content="Optimize your Shopify product CSV for SEO: bulk edit meta titles, descriptions, alt text, and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/shopify-csv-seo-optimizer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shopify Product CSV Bulk SEO Optimizer (mutation)">
+  <meta name="twitter:description" content="Optimize your Shopify product CSV for SEO: bulk edit meta titles, descriptions, alt text, and more.">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f7f9fc;
+      color: #1a1a2e;
+      line-height: 1.5;
+      padding: 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      padding: 1.5rem;
+    }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #0b3b5c;
+    }
+    .subhead {
+      font-size: 1rem;
+      color: #4a5568;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #2b6c94;
+      padding-left: 1rem;
+    }
+    .tool-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .upload-area {
+      flex: 1 1 300px;
+      background: #f0f4fa;
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .upload-area h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #0b3b5c;
+    }
+    .file-input-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #a0c4e2;
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      background: white;
+      transition: border 0.2s;
+      cursor: pointer;
+    }
+    .file-input-wrapper:hover {
+      border-color: #2b6c94;
+    }
+    .file-input-wrapper input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .file-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .file-label {
+      font-weight: 600;
+      color: #0b3b5c;
+    }
+    .file-hint {
+      font-size: 0.85rem;
+      color: #5a6b7a;
+      margin-top: 0.25rem;
+    }
+    .options-panel {
+      flex: 2 1 400px;
+    }
+    .options-panel h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #0b3b5c;
+    }
+    .opt-group {
+      background: #f9fafc;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .opt-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .opt-group .desc {
+      font-size: 0.85rem;
+      color: #4a5568;
+      margin-bottom: 0.5rem;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: white;
+    }
+    input[type="checkbox"] {
+      margin-right: 0.5rem;
+      transform: scale(1.1);
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      margin: 0.5rem 0;
+    }
+    .btn {
+      display: inline-block;
+      background: #2b6c94;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 8px rgba(43,108,148,0.2);
+    }
+    .btn:hover {
+      background: #1f4e6e;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1a1a2e;
+      box-shadow: none;
+      margin-left: 0.5rem;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e0;
+    }
+    .status {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #2d3748;
+    }
+    .preview-area {
+      margin-top: 2rem;
+      background: #f9fafc;
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .preview-area h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: #0b3b5c;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: white;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th {
+      background: #eef2f7;
+      text-align: left;
+      padding: 0.6rem 0.8rem;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.5rem 0.8rem;
+      border-top: 1px solid #e2e8f0;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .download-section {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+    .ad-placeholder {
+      margin-top: 2rem;
+      background: #f1f5f9;
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #dce5ef;
+    }
+    .ad-placeholder .ad-text {
+      font-size: 0.9rem;
+      color: #2d3748;
+    }
+    .ad-placeholder .ad-badge {
+      background: #2b6c94;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .affiliate-resources {
+      margin-top: 2rem;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid #e2e8f0;
+    }
+    .affiliate-resources h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #0b3b5c;
+    }
+    .affiliate-resources ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+    }
+    .affiliate-resources li a {
+      color: #2b6c94;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .affiliate-resources li a:hover {
+      text-decoration: underline;
+    }
+    .privacy-note {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #5a6b7a;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.2rem;
+    }
+    .footer-meta {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #8a9aa8;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      h1 { font-size: 1.4rem; }
+      .tool-grid { flex-direction: column; gap: 1rem; }
+      .upload-area, .options-panel { flex: 1 1 auto; }
+      .download-section { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🛒 Shopify Product CSV Bulk SEO Optimizer</h1>
+    <div class="subhead">Upload your Shopify product CSV — bulk mutate meta titles, descriptions, alt text & more. Built for Etsy sellers migrating to Shopify.</div>
+  </header>
+
+  <div class="tool-grid">
+    <!-- Upload -->
+    <div class="upload-area">
+      <h2>📁 Upload CSV</h2>
+      <div class="file-input-wrapper">
+        <div class="file-icon">📄</div>
+        <div class="file-label">Choose Shopify CSV file</div>
+        <div class="file-hint">.csv (max 50MB)</div>
+        <input type="file" id="csvFileInput" accept=".csv" />
+      </div>
+      <div style="margin-top:0.8rem; font-size:0.85rem; color:#4a5568;">
+        <strong>Need a sample?</strong> 
+        <button class="btn-secondary" style="padding:0.3rem 1rem; font-size:0.8rem;" id="loadSampleBtn">Load sample data</button>
+      </div>
+      <div id="uploadStatus" class="status"></div>
+    </div>
+
+    <!-- Options -->
+    <div class="options-panel">
+      <h2>⚙️ SEO Mutation Rules</h2>
+      <div class="opt-group">
+        <label for="titleTemplate">Meta Title Template</label>
+        <div class="desc">Use <code>{title}</code>, <code>{vendor}</code>, <code>{type}</code>. Leave empty to keep original.</div>
+        <input type="text" id="titleTemplate" placeholder='e.g. {title} | {vendor} – Best Deals' value="{title} | {vendor}">
+      </div>
+      <div class="opt-group">
+        <label for="descTemplate">Meta Description Template</label>
+        <div class="desc">Use <code>{title}</code>, <code>{vendor}</code>, <code>{type}</code>, <code>{body}</code> (first 160 chars).</div>
+        <input type="text" id="descTemplate" placeholder='e.g. Shop {title} by {vendor}. Quality guaranteed.' value="Shop {title} by {vendor}. Quality guaranteed.">
+      </div>
+      <div class="opt-group">
+        <label for="altTemplate">Image Alt Text Template</label>
+        <div class="desc">Applied to all image columns (Image Src, etc.). Use <code>{title}</code>, <code>{vendor}</code>.</div>
+        <input type="text" id="altTemplate" placeholder='e.g. {title} – {vendor} product photo' value="{title} – {vendor}">
+      </div>
+      <div class="opt-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="lowercaseTitles" />
+          <label for="lowercaseTitles">Lowercase all titles (SEO friendly)</label>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="trimWhitespace" checked />
+          <label for="trimWhitespace">Trim whitespace from all fields</label>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="removeEmoji" />
+          <label for="removeEmoji">Remove emoji from titles & descriptions</label>
+        </div>
+      </div>
+      <div class="opt-group">
+        <label for="maxTitleLen">Max title length (0 = no limit)</label>
+        <input type="number" id="maxTitleLen" min="0" max="200" value="70" />
+      </div>
+      <div>
+        <button class="btn" id="processBtn">🚀 Process & Preview</button>
+        <button class="btn-secondary" id="resetBtn">Reset</button>
+      </div>
+      <div id="processStatus" class="status"></div>
+    </div>
+  </div>
+
+  <!-- Preview & Download -->
+  <div class="preview-area" id="previewArea" style="display:none;">
+    <h3>📊 Preview (first 10 rows)</h3>
+    <div class="table-wrapper" id="previewTableWrapper"></div>
+    <div class="download-section">
+      <button class="btn" id="downloadBtn">⬇ Download Optimized CSV</button>
+      <span id="rowCount" style="font-size:0.9rem; color:#4a5568;"></span>
+    </div>
+  </div>
+
+  <!-- Ad placeholder -->
+  <div class="ad-placeholder">
+    <span class="ad-text">📢 <strong>Etsy sellers:</strong> Automate your SEO with <a href="#" style="color:#2b6c94;">SEO Rocket</a> – 30% off for first month.</span>
+    <span class="ad-badge">Sponsored</span>
+  </div>
+
+  <!-- Affiliate / Resources -->
+  <div class="affiliate-resources">
+    <h3>🔗 Recommended tools for Etsy sellers</h3>
+    <ul>
+      <li><a href="#">Etsy Listing Photo Size Checker</a></li>
+      <li><a href="#">Etsy SEO Analyzer</a></li>
+      <li><a href="#">CSV to Shopify Converter</a></li>
+      <li><a href="#">Bulk SEO Editor Pro</a></li>
+    </ul>
+  </div>
+
+  <!-- Privacy note -->
+  <div class="privacy-note">
+    🔒 <strong>Privacy:</strong> We do not collect or store your data. Anonymous usage events may be counted for product improvement. 
+    No credentials, no tracking, no scraping.
+  </div>
+  <div class="footer-meta">
+    Made for Etsy sellers &amp; Shopify merchants · v1.0
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- Metrics ----------
+    window.ORGANISM_METRICS_ENDPOINT = window.ORGANISM_METRICS_ENDPOINT || null;
+    function reportEvent(name, payload) {
+      if (window.ORGANISM_METRICS_ENDPOINT) {
+        try {
+          navigator.sendBeacon(window.ORGANISM_METRICS_ENDPOINT, JSON.stringify({ event: name, payload: payload }));
+        } catch(e) {}
+      }
+    }
+
+    // ---------- DOM refs ----------
+    const fileInput = document.getElementById('csvFileInput');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const processBtn = document.getElementById('processBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const processStatus = document.getElementById('processStatus');
+    const previewArea = document.getElementById('previewArea');
+    const previewTableWrapper = document.getElementById('previewTableWrapper');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const rowCountSpan = document.getElementById('rowCount');
+    const loadSampleBtn = document.getElementById('loadSampleBtn');
+
+    // Options
+    const titleTemplateInput = document.getElementById('titleTemplate');
+    const descTemplateInput = document.getElementById('descTemplate');
+    const altTemplateInput = document.getElementById('altTemplate');
+    const lowercaseTitlesCheck = document.getElementById('lowercaseTitles');
+    const trimWhitespaceCheck = document.getElementById('trimWhitespace');
+    const removeEmojiCheck = document.getElementById('removeEmoji');
+    const maxTitleLenInput = document.getElementById('maxTitleLen');
+
+    // ---------- State ----------
+    let originalRows = [];      // array of objects (header -> value)
+    let headerRow = [];        // array of column names
+    let processedRows = [];    // after mutation
+    let currentFileName = '';
+
+    // ---------- Helpers ----------
+    function parseCSV(text) {
+      const lines = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (i + 1 < text.length && text[i+1] === '"') {
+              current += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            current += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            lines.push(current);
+            current = '';
+          } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && i+1 < text.length && text[i+1] === '\n') i++;
+            lines.push(current);
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+      }
+      if (current) lines.push(current);
+      // split into rows
+      const rows = [];
+      let row = [];
+      for (let i = 0; i < lines.length; i++) {
+        row.push(lines[i]);
+        if (i === lines.length - 1 || (i+1 < lines.length && false)) {
+          // actually we need to group by newline: we already split by newline, so each line is a row
+        }
+      }
+      // rebuild: lines already split by newline, but we need to handle commas inside quotes properly.
+      // Better approach: use a proper CSV parser.
+      // Let's implement a simple but robust one:
+      return parseCSVProper(text);
+    }
+
+    function parseCSVProper(text) {
+      const rows = [];
+      let currentRow = [];
+      let field = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i+1] || '';
+        if (inQuotes) {
+          if (ch === '"') {
+            if (next === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            currentRow.push(field);
+            field = '';
+          } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            currentRow.push(field);
+            field = '';
+            if (currentRow.length > 0 && !(currentRow.length === 1 && currentRow[0] === '')) {
+              rows.push(currentRow);
+            }
+            currentRow = [];
+          } else {
+            field += ch;
+          }
+        }
+      }
+      // last field
+      if (field || currentRow.length > 0) {
+        currentRow.push(field);
+        if (currentRow.length > 0 && !(currentRow.length === 1 && currentRow[0] === '')) {
+          rows.push(currentRow);
+        }
+      }
+      return rows;
+    }
+
+    function arrayToCSV(rows) {
+      return rows.map(row => 
+        row.map(field => {
+          if (field === null || field === undefined) field = '';
+          field = String(field);
+          if (field.includes(',') || field.includes('"') || field.includes('\n') || field.includes('\r')) {
+            field = '"' + field.replace(/"/g, '""') + '"';
+          }
+          return field;
+        }).join(',')
+      ).join('\n');
+    }
+
+    function removeEmoji(str) {
+      return str.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '');
+    }
+
+    function applyTemplate(template, vars) {
+      let result = template;
+      for (const [key, val] of Object.entries(vars)) {
+        result = result.replace(new RegExp(`\\{${key}\\}`, 'g'), val !== undefined && val !== null ? String(val) : '');
+      }
+      return result;
+    }
+
+    function truncate(str, maxLen) {
+      if (maxLen > 0 && str.length > maxLen) {
+        return str.slice(0, maxLen);
+      }
+      return str;
+    }
+
+    // ---------- Core processing ----------
+    function processData() {
+      if (!headerRow.length || !originalRows.length) {
+        processStatus.textContent = '⚠️ Please upload a CSV file first.';
+        return;
+      }
+
+      const titleTemplate = titleTemplateInput.value.trim();
+      const descTemplate = descTemplateInput.value.trim();
+      const altTemplate = altTemplateInput.value.trim();
+      const doLower = lowercaseTitlesCheck.checked;
+      const doTrim = trimWhitespaceCheck.checked;
+      const doRemoveEmoji = removeEmojiCheck.checked;
+      const maxTitleLen = parseInt(maxTitleLenInput.value, 10) || 0;
+
+      // Identify columns
+      const titleIdx = headerRow.findIndex(h => h.toLowerCase().includes('title') && !h.toLowerCase().includes('meta'));
+      const metaTitleIdx = headerRow.findIndex(h => h.toLowerCase().includes('meta title') || h.toLowerCase().includes('seo title'));
+      const bodyIdx = headerRow.findIndex(h => h.toLowerCase().includes('body') || h.toLowerCase().includes('description'));
+      const metaDescIdx = headerRow.findIndex(h => h.toLowerCase().includes('meta description') || h.toLowerCase().includes('seo description'));
+      const vendorIdx = headerRow.findIndex(h => h.toLowerCase().includes('vendor'));
+      const typeIdx = headerRow.findIndex(h => h.toLowerCase().includes('type'));
+      // image columns: any column with "image" or "src" (case insensitive)
+      const imageIdxs = headerRow.map((h, i) => h.toLowerCase().includes('image') || h.toLowerCase().includes('src') ? i : -1).filter(i => i >= 0);
+
+      processedRows = originalRows.map((row, rowIndex) => {
+        const newRow = [...row];
+        // Helper to get value
+        const get = (idx) => (idx >= 0 && idx < newRow.length) ? (newRow[idx] || '') : '';
+        const set = (idx, val) => { if (idx >= 0 && idx < newRow.length) newRow[idx] = val; };
+
+        const title = get(titleIdx);
+        const vendor = get(vendorIdx);
+        const type = get(typeIdx);
+        const body = get(bodyIdx);
+
+        // Build vars
+        const vars = {
+          title: title,
+          vendor: vendor,
+          type: type,
+          body: body ? body.slice(0, 160) : ''
+        };
+
+        // Meta title
+        if (titleTemplate && metaTitleIdx >= 0) {
+          let newMetaTitle = applyTemplate(titleTemplate, vars);
+          if (doLower) newMetaTitle = newMetaTitle.toLowerCase();
+          if (doRemoveEmoji) newMetaTitle = removeEmoji(newMetaTitle);
+          if (doTrim) newMetaTitle = newMetaTitle.trim();
+          newMetaTitle = truncate(newMetaTitle, maxTitleLen);
+          set(metaTitleIdx, newMetaTitle);
+        } else if (titleTemplate && titleIdx >= 0 && metaTitleIdx < 0) {
+          // fallback: if no meta title column, we could add? but we won't add columns. skip.
+        }
+
+        // Meta description
+        if (descTemplate && metaDescIdx >= 0) {
+          let newMetaDesc = applyTemplate(descTemplate, vars);
+          if (doLower) newMetaDesc = newMetaDesc.toLowerCase();
+          if (doRemoveEmoji) newMetaDesc = removeEmoji(newMetaDesc);
+          if (doTrim) newMetaDesc = newMetaDesc.trim();
+          set(metaDescIdx, newMetaDesc);
+        }
+
+        // Image alt text (apply to all image columns)
+        if (altTemplate) {
+          for (const imgIdx of imageIdxs) {
+            let altText = applyTemplate(altTemplate, vars);
+            if (doLower) altText = altText.toLowerCase();
+            if (doRemoveEmoji) altText = removeEmoji(altText);
+            if (doTrim) altText = altText.trim();
+            set(imgIdx, altText);
+          }
+        }
+
+        // Additional global mutations
+        if (doTrim) {
+          for (let i = 0; i < newRow.length; i++) {
+            if (typeof newRow[i] === 'string') newRow[i] = newRow[i].trim();
+          }
+        }
+        if (doRemoveEmoji) {
+          for (let i = 0; i < newRow.length; i++) {
+            if (typeof newRow[i] === 'string') newRow[i] = removeEmoji(newRow[i]);
+          }
+        }
+        if (doLower) {
+          // lowercase title column only (if exists)
+          if (titleIdx >= 0) set(titleIdx, get(titleIdx).toLowerCase());
+        }
+
+        return newRow;
+      });
+
+      // Show preview
+      showPreview();
+      processStatus.textContent = `✅ Processed ${processedRows.length} rows.`;
+      reportEvent('process_csv', { rows: processedRows.length, fileName: currentFileName });
+    }
+
+    function showPreview() {
+      const previewRows = processedRows.slice(0, 10);
+      let html = '<table><thead><tr>';
+      for (const h of headerRow) {
+        html += `<th>${escapeHtml(h)}</th>`;
+      }
+      html += '</tr></thead><tbody>';
+      for (const row of previewRows) {
+        html += '<tr>';
+        for (let i = 0; i < headerRow.length; i++) {
+          html += `<td>${escapeHtml(row[i] !== undefined ? String(row[i]) : '')}</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      previewTableWrapper.innerHTML = html;
+      previewArea.style.display = 'block';
+      rowCountSpan.textContent = `Total rows: ${processedRows.length}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ---------- File loading ----------
+    function loadFile(file) {
+      if (!file) return;
+      currentFileName = file.name;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result;
+        const rows = parseCSVProper(text);
+        if (rows.length < 2) {
+          uploadStatus.textContent = '❌ CSV must have a header row and at least one data row.';
+          return;
+        }
+        headerRow = rows[0];
+        originalRows = rows.slice(1);
+        uploadStatus.textContent = `✅ Loaded ${originalRows.length} products from "${file.name}".`;
+        reportEvent('file_loaded', { rows: originalRows.length, fileName: file.name });
+        // reset preview
+        previewArea.style.display = 'none';
+        processStatus.textContent = '';
+      };
+      reader.readAsText(file);
+    }
+
+    fileInput.addEventListener('change', function(e) {
+      if (this.files && this.files[0]) {
+        loadFile(this.files[0]);
+      }
+    });
+
+    // ---------- Sample data ----------
+    function loadSample() {
+      const sampleCSV = `Handle,Title,Body (HTML),Vendor,Type,Image Src,Image Alt Text,SEO Title,SEO Description
+sample-1,Classic Leather Bag,"<p>Handcrafted leather bag</p>",ArtisanCo,Bags,https://example.com/bag1.jpg,leather bag,Classic Leather Bag | ArtisanCo,Handcrafted leather bag by ArtisanCo
+sample-2,Wool Scarf,"<p>Soft merino wool scarf</p>",WeaverShop,Accessories,https://example.com/scarf2.jpg,wool scarf,Wool Scarf | WeaverShop,Soft merino wool scarf by WeaverShop
+sample-3,Ceramic Mug Set,"<p>Set of 4 ceramic mugs</p>",PotteryStudio,Home,https://example.com/mug3.jpg,ceramic mugs,Ceramic Mug Set | PotteryStudio,Set of 4 ceramic mugs by PotteryStudio
+sample-4,Linen Notebook,"<p>Eco-friendly linen notebook</p>",PaperCo,Stationery,https://example.com/note4.jpg,linen notebook,Linen Notebook | PaperCo,Eco-friendly linen notebook by PaperCo
+sample-5,Brass Candle Holder,"<p>Hand-polished brass</p>",BrassLabs,Decor,https://example.com/candle5.jpg,brass holder,Brass Candle Holder | BrassLabs,Hand-polished brass by BrassLabs`;
+      const blob = new Blob([sampleCSV], { type: 'text/csv' });
+      const file = new File([blob], 'sample_products.csv', { type: 'text/csv' });
+      // set file input
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+      loadFile(file);
+      uploadStatus.textContent = '✅ Sample data loaded (5 products).';
+    }
+
+    loadSampleBtn.addEventListener('click', loadSample);
+
+    // ---------- Process ----------
+    processBtn.addEventListener('click', function() {
+      if (!headerRow.length || !originalRows.length) {
+        processStatus.textContent = '⚠️ Please upload a CSV file first.';
+        return;
+      }
+      processData();
+    });
+
+    // ---------- Download ----------
+    downloadBtn.addEventListener('click', function() {
+      if (!processedRows.length) {
+        processStatus.textContent = '⚠️ Nothing to download. Process first.';
+        return;
+      }
+      const fullRows = [headerRow, ...processedRows];
+      const csvString = arrayToCSV(fullRows);
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'optimized_shopify_seo.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+      reportEvent('download_csv', { rows: processedRows.length });
+    });
+
+    // ---------- Reset ----------
+    resetBtn.addEventListener('click', function() {
+      fileInput.value = '';
+      originalRows = [];
+      headerRow = [];
+      processedRows = [];
+      previewArea.style.display = 'none';
+      uploadStatus.textContent = '';
+      processStatus.textContent = '';
+      rowCountSpan.textContent = '';
+      titleTemplateInput.value = '{title} | {vendor}';
+      descTemplateInput.value = 'Shop {title} by {vendor}. Quality guaranteed.';
+      altTemplateInput.value = '{title} – {vendor}';
+      lowercaseTitlesCheck.checked = false;
+      trimWhitespaceCheck.checked = true;
+      removeEmojiCheck.checked = false;
+      maxTitleLenInput.value = 70;
+      reportEvent('reset', {});
+    });
+
+    // ---------- Init ----------
+    reportEvent('page_view', { tool: 'shopify_csv_seo_optimizer' });
+  })();
+</script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
